@@ -11,17 +11,18 @@ func main() {
 
 	var login string
 	var pass string
+	fmt.Print("Login: ")
 	fmt.Scan(&login)
-	for i := range users {
-		if i == login {
-			fmt.Println("Welcome,", login)
-			fmt.Scan(&pass)
-			checkUser, ok := users[login]
-			if ok && checkUser == pass {
-				fmt.Println("Congratulations!!!")
-			} else {
-				fmt.Println("Incorrect password")
-			}
+	checkUser, ok := users[login]
+	if ok {
+		fmt.Print("Password: ")
+		fmt.Scan(&pass)
+		if checkUser == pass {
+			fmt.Printf("Welcome back, %s!!!\n", login)
+		} else {
+			fmt.Println("Incorrect password")
 		}
+	} else {
+		fmt.Println("Incorrect login")
 	}
 }
