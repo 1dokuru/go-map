@@ -4,25 +4,32 @@ import "fmt"
 
 func main() {
 	users := map[string]string{
-		"dokuru":  "pass123",
-		"user123": "hard-password",
+		"test.dev": "test-pass",
 	}
-	users["Ivan"] = "how-to-exit-vim"
-
-	var login string
-	var pass string
-	fmt.Print("Login: ")
-	fmt.Scan(&login)
+	fmt.Println("Welcome to Account Master")
+	login, password := LoginOrReg()
 	checkUser, ok := users[login]
-	if ok {
-		fmt.Print("Password: ")
-		fmt.Scan(&pass)
-		if checkUser == pass {
-			fmt.Printf("Welcome back, %s!!!\n", login)
-		} else {
-			fmt.Println("Incorrect password")
-		}
+	if ok && checkUser == password {
+		fmt.Println("Welcome back,", login)
+	} else if ok && checkUser != password {
+		fmt.Println("Error: Account already exists")
 	} else {
-		fmt.Println("Incorrect login")
+		fmt.Println("Welcome to your new account:", login)
+		users[login] = password
 	}
+}
+
+func LoginOrReg() (string, string) {
+	var login, password string
+	fmt.Print("Login: ")
+	_, err1 := fmt.Scan(&login)
+	if err1 != nil {
+		fmt.Println("Error:", err1)
+	}
+	fmt.Print("Password: ")
+	_, err2 := fmt.Scan(&password)
+	if err2 != nil {
+		fmt.Println("Error:", err2)
+	}
+	return login, password
 }
